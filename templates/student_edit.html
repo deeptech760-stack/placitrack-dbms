@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Edit Student{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Edit Student — {{ student.name }}</h1>
+  <p class="muted">USN {{ student.usn }} · {{ student.email }}</p>
+</section>
+<form class="stack card" method="post" action="{{ url_for('admin_student_edit', student_id=student.student_id) }}">
+  <label for="teacher_id">Faculty mentor</label>
+  <select class="input" id="teacher_id" name="teacher_id">
+    <option value="">— None —</option>
+    {% for t in teachers %}
+      <option value="{{ t.teacher_id }}" {% if t.teacher_id == student.teacher_id %}selected{% endif %}>{{ t.name }}</option>
+    {% endfor %}
+  </select>
+  <label for="cgpa">CGPA (0–10)</label>
+  <input class="input" id="cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" required value="{{ student.cgpa }}">
+  <label for="backlogs">Active backlogs</label>
+  <input class="input" id="backlogs" name="backlogs" type="number" min="0" required value="{{ student.active_backlogs }}">
+  <p><button class="btn btn-primary" type="submit">Save changes</button></p>
+</form>
+{% endblock %}

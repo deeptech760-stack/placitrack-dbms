@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Teacher Dashboard</h1>
+  <p class="lead">Welcome, {{ user.name }}. You mentor the students listed below
+  (returned by stored procedure <code>sp_get_students_by_teacher</code>).</p>
+</section>
+{% set pie_scope = "my mentees" %}
+{% include "pie_charts.html" with context %}
+<h2>My mentees ({{ mentees|length }})</h2>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Student</th><th>USN</th><th class="num">CGPA</th><th class="num">Backlogs</th><th class="num">Applications</th><th class="num">Offers</th></tr></thead>
+    <tbody>
+    {% for m in mentees %}
+      <tr><td>{{ m.student_name }}</td><td class="num">{{ m.usn }}</td><td class="num">{{ m.cgpa }}</td>
+          <td class="num">{{ m.active_backlogs }}</td><td class="num">{{ m.total_applications }}</td><td class="num">{{ m.offers or 0 }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<h2>Applications by my mentees</h2>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Student</th><th>Company</th><th>Role</th><th>Status</th><th class="num">Applied at</th></tr></thead>
+    <tbody>
+    {% for a in applications %}
+      <tr><td>{{ a.student_name }}</td><td>{{ a.company_name }}</td><td>{{ a.role_title }}</td>
+          <td><span class="status-chip info">{{ a.status }}</span></td><td class="num">{{ a.applied_at }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

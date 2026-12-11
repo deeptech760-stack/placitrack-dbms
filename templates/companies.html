@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Companies</h1>
+</section>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Company</th><th>Sector</th><th>Location</th><th class="num">Drives</th><th class="num">Applications</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for c in companies %}
+      <tr><td>{{ c.company_name }}</td><td>{{ c.sector or "—" }}</td><td>{{ c.location or "—" }}</td>
+          <td class="num">{{ c.drives }}</td><td class="num">{{ c.applications }}</td>
+          <td><form class="inline" method="post" action="{{ url_for('admin_company_delete', company_id=c.company_id) }}">
+            <button class="btn btn-danger" type="submit">Delete</button></form></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<h2>Add company</h2>
+<form class="stack card" method="post" action="{{ url_for('admin_companies') }}">
+  <label for="company_name">Company name</label><input class="input" id="company_name" name="company_name" required>
+  <label for="sector">Sector</label><input class="input" id="sector" name="sector">
+  <label for="location">Location</label><input class="input" id="location" name="location">
+  <label for="website">Website</label><input class="input" id="website" name="website">
+  <p><button class="btn btn-primary" type="submit">Add company</button></p>
+</form>
+{% endblock %}

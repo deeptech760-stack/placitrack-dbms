@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Student Dashboard</h1>
+</section>
+{% if student %}
+<div class="cards">
+  <div class="card"><div class="num">{{ student.cgpa }}</div><div class="label">CGPA</div></div>
+  <div class="card"><div class="num">{{ student.active_backlogs }}</div><div class="label">Active backlogs</div></div>
+  <div class="card"><div class="num">{{ applications|length }}</div><div class="label">My applications</div></div>
+  <div class="card"><div class="num">{{ applications | selectattr('status','equalto','offered') | list | length }}</div><div class="label">Offers</div></div>
+</div>
+<div class="card table-panel">
+  <table>
+    <tbody>
+      <tr><th>Name</th><td>{{ user.name }}</td></tr>
+      <tr><th>USN</th><td class="num">{{ student.usn }}</td></tr>
+      <tr><th>Branch</th><td>{{ student.branch }}</td></tr>
+      <tr><th>Faculty mentor</th><td>{{ student.teacher_name or "Not assigned" }}</td></tr>
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="lead">No student profile is linked to this account yet. Please register through the student form or ask the placement cell.</p>
+{% endif %}
+<h2>My latest applications</h2>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in applications %}
+      <tr><td>{{ a.company_name }}</td><td>{{ a.role_title }}</td><td><span class="status-chip info">{{ a.status }}</span></td></tr>
+    {% else %}
+      <tr><td colspan="3">No applications yet. <a href="{{ url_for('student_drives') }}">Browse drives</a>.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

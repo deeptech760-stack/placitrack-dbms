@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: placitrack-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: placetrack_root
+    ports:
+      - "3307:3306"
+    volumes:
+      - placitrack_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pplacetrack_root"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  placitrack_mysql_data:

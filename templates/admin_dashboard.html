@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Admin Dashboard</h1>
+  <p class="lead">Welcome, {{ user.name }}. Figures below come from the SQL view
+  <code>v_teacher_summary</code> and join queries.</p>
+</section>
+{% set pie_scope = "all students" %}
+{% include "pie_charts.html" with context %}
+<h2>Teacher summary (view: v_teacher_summary)</h2>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Teacher</th><th class="num">Mentees</th><th class="num">Placed (offered)</th><th class="num">Applications</th><th class="num">Average CGPA</th></tr></thead>
+    <tbody>
+    {% for r in summary %}
+      <tr><td>{{ r.teacher_name }}</td><td class="num">{{ r.mentee_count }}</td><td class="num">{{ r.placed_count }}</td>
+          <td class="num">{{ r.total_applications }}</td><td class="num">{{ "%.2f"|format(r.average_cgpa) if r.average_cgpa is not none else "—" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="two-col">
+  <div>
+    <h2>Recent applications</h2>
+    <div class="card table-panel">
+      <table>
+        <thead><tr><th>Student</th><th>Company</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in recent %}
+          <tr><td>{{ r.student_name }}</td><td>{{ r.company_name }}</td><td><span class="status-chip info">{{ r.status }}</span></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div>
+    <h2>Latest audit log entries (trigger-written)</h2>
+    <div class="card table-panel">
+      <table>
+        <thead><tr><th>Action</th><th>Old → New</th><th class="num">At</th></tr></thead>
+        <tbody>
+        {% for r in audit %}
+          <tr><td>{{ r.action }}</td><td>{{ r.old_status or "—" }} → {{ r.new_status }}</td><td class="num">{{ r.action_at }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

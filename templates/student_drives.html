@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Drives{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Company Drives</h1>
+  <p class="lead">Eligibility is checked against your CGPA and active backlogs.
+  The same rule is enforced again in MySQL by trigger
+  <code>trg_before_application_insert</code> when you apply.</p>
+</section>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Company</th><th>Role</th><th class="num">CTC (LPA)</th><th class="num">Deadline</th><th class="num">Min CGPA</th><th class="num">Max backlogs</th><th>Your verdict</th><th>Apply</th></tr></thead>
+    <tbody>
+    {% for d in drives %}
+      <tr>
+        <td>{{ d.company_name }}</td><td>{{ d.role_title }}</td><td class="num">{{ d.ctc_lpa }}</td>
+        <td class="num">{{ d.deadline }}</td><td class="num">{{ d.min_cgpa }}</td><td class="num">{{ d.max_backlogs }}</td>
+        <td>
+          {% if d.verdict == "Eligible" %}<span class="status-chip success">{{ d.verdict }}</span>
+          {% elif d.verdict == "Already applied" %}<span class="status-chip warning">{{ d.verdict }}</span>
+          {% else %}<span class="status-chip danger">{{ d.verdict }}</span>{% endif %}
+          <div class="muted">{{ d.reason }}</div>
+        </td>
+        <td>
+          {% if d.verdict == "Eligible" %}
+          <form class="inline" method="post" action="{{ url_for('student_apply', drive_id=d.drive_id) }}">
+            <button class="btn btn-brand" type="submit">Apply</button>
+          </form>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

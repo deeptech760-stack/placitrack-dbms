@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>My Applications</h1>
+</section>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Company</th><th>Role</th><th class="num">CTC (LPA)</th><th class="num">Applied at</th><th>Application status</th><th>Offer status</th></tr></thead>
+    <tbody>
+    {% for a in applications %}
+      <tr><td>{{ a.company_name }}</td><td>{{ a.role_title }}</td><td class="num">{{ a.ctc_lpa }}</td>
+          <td class="num">{{ a.applied_at }}</td><td><span class="status-chip info">{{ a.status }}</span></td>
+          <td>{% if a.offer_status %}<span class="status-chip success">{{ a.offer_status }}</span>{% else %}—{% endif %}</td></tr>
+    {% else %}
+      <tr><td colspan="6">No applications yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

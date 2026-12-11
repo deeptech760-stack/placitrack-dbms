@@ -1,0 +1,64 @@
+/* Crest Navy (institutional): generated from design-kit/systems/crest-navy/tokens.json. Do not edit; change knobs in theme.css instead. */
+/* fonts: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"> */
+/* 1. knobs: the settings you change */
+:root {
+
+}
+/* 3. semantic tokens: derived from the knobs; components use these */
+:root {
+  --crest-navy: #282b49;
+  --crest-ring: #706dac;
+  --white: #ffffff;
+  --background: oklch(0.985 0.004 285);
+  --foreground: oklch(0.24 0.045 278);
+  --surface: oklch(0.965 0.007 285);
+  --card: oklch(0.997 0.002 285);
+  --primary: oklch(0.301 0.054 278);
+  --primary-foreground: oklch(0.985 0.004 285);
+  --ink: oklch(0.301 0.054 278);
+  --ink-foreground: oklch(0.985 0.004 285);
+  --secondary: oklch(0.948 0.011 285);
+  --muted: oklch(0.955 0.008 285);
+  --muted-foreground: oklch(0.47 0.03 280);
+  --accent: oklch(0.95 0.014 285);
+  --border: oklch(0.905 0.012 285);
+  --input: oklch(0.865 0.016 285);
+  --ring: oklch(0.564 0.096 285);
+  --brand: oklch(0.5 0.115 285);
+  --brand-soft: oklch(0.948 0.026 285);
+  --brand-foreground: oklch(0.985 0.004 285);
+  --success: oklch(0.5 0.12 155);
+  --success-soft: oklch(0.95 0.04 155);
+  --warning: oklch(0.52 0.12 70);
+  --warning-soft: oklch(0.96 0.05 85);
+  --danger: oklch(0.52 0.18 25);
+  --danger-soft: oklch(0.955 0.03 22);
+  --destructive: oklch(0.53 0.19 25);
+  --film: oklch(0.13 0.02 280);
+  --film-ink: oklch(0.97 0.006 285);
+  --radius-control: 10px;
+  --radius-panel: 14px;
+  --radius-media: 20px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --font-heading: "Archivo", "Geist", ui-sans-serif, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+.dark {
+  --background: oklch(0.155 0.022 280);
+  --foreground: oklch(0.955 0.008 285);
+  --surface: oklch(0.175 0.024 280);
+  --card: oklch(0.195 0.026 280);
+  --primary: oklch(0.955 0.008 285);
+  --primary-foreground: oklch(0.2 0.04 278);
+  --ink: oklch(0.255 0.06 282);
+  --ink-foreground: oklch(0.965 0.008 285);
+  --muted: oklch(0.23 0.026 280);
+  --muted-foreground: oklch(0.73 0.025 285);
+  --border: oklch(0.95 0.02 285 / 11%);
+  --input: oklch(0.95 0.02 285 / 17%);
+  --ring: oklch(0.74 0.1 285);
+  --brand: oklch(0.74 0.1 285);
+}

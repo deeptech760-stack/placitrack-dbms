@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Applications{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Applications</h1>
+</section>
+<form class="search" method="get" action="{{ url_for('admin_applications') }}">
+  <div class="field">
+    <label for="status">Status</label>
+    <select class="input" id="status" name="status">
+      <option value="">All</option>
+      {% for s in statuses %}<option {% if s==selected_status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="drive_id">Drive (stored procedure)</label>
+    <select class="input" id="drive_id" name="drive_id">
+      <option value="">All drives</option>
+      {% for d in drives %}
+        <option value="{{ d.drive_id }}" {% if d.drive_id|string==selected_drive %}selected{% endif %}>
+          {{ d.company_name }} — {{ d.role_title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Filter</button>
+</form>
+{% if by_procedure %}
+  <p class="muted">Rows below were returned by stored procedure <code>sp_get_drive_applicants</code>.</p>
+{% endif %}
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Student</th><th>USN</th><th>Company</th><th>Role</th><th>Status</th><th class="num">Applied at</th>{% if not by_procedure %}<th>Update status</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.student_name }}</td><td class="num">{{ r.usn }}</td><td>{{ r.company_name }}</td>
+        <td>{{ r.role_title }}</td><td><span class="status-chip info">{{ r.status }}</span></td><td class="num">{{ r.applied_at }}</td>
+        {% if not by_procedure %}
+        <td><form class="inline" method="post" action="{{ url_for('admin_application_status', application_id=r.application_id) }}">
+          <label class="muted" for="as{{ r.application_id }}">New status</label>
+          <select class="input" id="as{{ r.application_id }}" name="status">
+            {% for s in statuses %}<option {% if s==r.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+          <button class="btn btn-secondary" type="submit">Update</button>
+        </form></td>
+        {% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="muted">Setting status to <strong>offered</strong> firing trigger <code>trg_after_application_update</code> creates the offer row and writes an audit log entry automatically.</p>
+{% endblock %}

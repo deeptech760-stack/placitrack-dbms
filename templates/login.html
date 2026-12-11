@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Login</h1>
+</section>
+<form class="stack card" method="post" action="{{ url_for('login') }}">
+  <label for="email">Email</label>
+  <input class="input" id="email" name="email" type="email" required value="{% if demo=='admin' %}admin@placetrack.local{% elif demo=='teacher' %}teacher1@placetrack.local{% elif demo=='student' %}student1@placetrack.local{% endif %}">
+  <label for="password">Password</label>
+  <input class="input" id="password" name="password" type="password" required>
+  <p><button class="btn btn-primary" type="submit">Login</button></p>
+  <p class="muted">New student? <a href="{{ url_for('register') }}">Register here</a>.</p>
+</form>
+<div class="demo-box card">
+  <strong>Demo accounts</strong> <span class="muted">(password for all: placetrack123 — click to fill the email, then Login)</span>
+  <p>
+    <a class="btn btn-secondary" href="{{ url_for('login', demo='admin') }}">Admin portal</a>
+    <a class="btn btn-secondary" href="{{ url_for('login', demo='teacher') }}">Teacher portal</a>
+    <a class="btn btn-secondary" href="{{ url_for('login', demo='student') }}">Student portal</a>
+  </p>
+</div>
+{% endblock %}

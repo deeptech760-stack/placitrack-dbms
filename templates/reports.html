@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Reports (database views)</h1>
+</section>
+<h2>View v_student_placement_status</h2>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Student</th><th>USN</th><th>Teacher</th><th>Company</th><th>Role</th><th>Application</th><th>Offer</th></tr></thead>
+    <tbody>
+    {% for r in placement %}
+      <tr><td>{{ r.student_name }}</td><td class="num">{{ r.usn }}</td><td>{{ r.teacher_name or "—" }}</td>
+          <td>{{ r.company_name }}</td><td>{{ r.role_title }}</td>
+          <td><span class="status-chip info">{{ r.application_status }}</span></td>
+          <td>{% if r.offer_status %}<span class="status-chip info">{{ r.offer_status }}</span>{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<h2>View v_teacher_summary</h2>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Teacher</th><th class="num">Mentees</th><th class="num">Placed</th><th class="num">Applications</th><th class="num">Average CGPA</th></tr></thead>
+    <tbody>
+    {% for r in summary %}
+      <tr><td>{{ r.teacher_name }}</td><td class="num">{{ r.mentee_count }}</td><td class="num">{{ r.placed_count }}</td>
+          <td class="num">{{ r.total_applications }}</td><td class="num">{{ "%.2f"|format(r.average_cgpa) if r.average_cgpa is not none else "—" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<h2>Audit log (latest 30, written by triggers)</h2>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th class="num">Log</th><th class="num">Application</th><th>Action</th><th>Old status</th><th>New status</th><th class="num">At</th></tr></thead>
+    <tbody>
+    {% for r in audit %}
+      <tr><td class="num">{{ r.log_id }}</td><td class="num">{{ r.application_id }}</td><td>{{ r.action }}</td>
+          <td>{{ r.old_status or "—" }}</td><td>{{ r.new_status }}</td><td class="num">{{ r.action_at }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

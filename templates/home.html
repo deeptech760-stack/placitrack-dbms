@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Placement Tracker{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>PlaciTrack — Placement Tracker</h1>
+  <p class="lead">A placement tracker built as a DBMS mini project (Database Management Systems, 1BCS303). Students see which
+  company drives they are eligible for and why, apply in one click and track their application
+  status. Teachers follow the 10 students mentored by them. The placement cell (admin) manages
+  students, teachers, companies and drives, and updates application status.</p>
+</section>
+<div class="cards">
+  <div class="card"><div class="num">{{ counts.teachers }}</div><div class="label">Teachers</div></div>
+  <div class="card"><div class="num">{{ counts.students }}</div><div class="label">Students (10 per teacher)</div></div>
+  <div class="card"><div class="num">{{ counts.companies }}</div><div class="label">Companies</div></div>
+  <div class="card"><div class="num">{{ counts.open_drives }}</div><div class="label">Open drives</div></div>
+  <div class="card"><div class="num">{{ counts.offers }}</div><div class="label">Offers issued</div></div>
+</div>
+<h2>Open drives</h2>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Company</th><th>Role</th><th class="num">CTC (LPA)</th><th class="num">Deadline</th></tr></thead>
+    <tbody>
+    {% for d in drives %}
+      <tr><td>{{ d.company_name }}</td><td>{{ d.role_title }}</td><td class="num">{{ d.ctc_lpa }}</td><td class="num">{{ d.deadline }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p><a class="btn btn-primary" href="{{ url_for('login') }}">Login</a>
+   <a class="btn btn-secondary" href="{{ url_for('register') }}">New student? Register</a></p>
+{% endblock %}

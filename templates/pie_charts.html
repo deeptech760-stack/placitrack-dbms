@@ -1,0 +1,22 @@
+{# Included by admin and teacher dashboards. Expects charts, placement_svg, stages_svg, pie_scope. #}
+<h2>Placement charts ({{ pie_scope }})</h2>
+<div class="pie-wrap">
+  <div class="pie-box">
+    <h3>Placed vs unplaced students</h3>
+    {{ placement_svg }}
+    <ul class="legend">
+      {% for label, value, color in charts.placement %}
+        <li><span class="swatch" style="background:{{ color }}"></span>{{ label }}: <strong>{{ value }}</strong> ({{ "%.0f"|format((100 * value / charts.total) if charts.total else 0) }}%)</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="pie-box">
+    <h3>Students by selection stage</h3>
+    {{ stages_svg }}
+    <ul class="legend">
+      {% for label, value, color in charts.stages %}
+        <li><span class="swatch" style="background:{{ color }}"></span>{{ label }}: <strong>{{ value }}</strong> ({{ "%.0f"|format((100 * value / charts.total) if charts.total else 0) }}%)</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

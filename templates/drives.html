@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Drives{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Drives</h1>
+</section>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Company</th><th>Role</th><th class="num">CTC (LPA)</th><th class="num">Deadline</th><th class="num">Min CGPA</th><th class="num">Max backlogs</th><th class="num">Applicants</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for d in drives %}
+      <tr><td>{{ d.company_name }}</td><td>{{ d.role_title }}</td><td class="num">{{ d.ctc_lpa }}</td>
+          <td class="num">{{ d.deadline }}</td><td class="num">{{ d.min_cgpa }}</td><td class="num">{{ d.max_backlogs }}</td><td class="num">{{ d.applicants }}</td>
+          <td>
+            <span class="status-chip info">{{ d.status }}</span>
+            <form class="inline" method="post" action="{{ url_for('admin_drive_status', drive_id=d.drive_id) }}">
+              <label class="muted" for="st{{ d.drive_id }}">Change</label>
+              <select class="input" id="st{{ d.drive_id }}" name="status">
+                {% for s in statuses %}<option {% if s==d.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+              </select>
+              <button class="btn btn-secondary" type="submit">Save</button>
+            </form>
+          </td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<h2>Add drive</h2>
+<form class="stack card" method="post" action="{{ url_for('admin_drives') }}">
+  <label for="company_id">Company</label>
+  <select class="input" id="company_id" name="company_id" required>
+    {% for c in companies %}<option value="{{ c.company_id }}">{{ c.company_name }}</option>{% endfor %}
+  </select>
+  <label for="role_title">Role title</label><input class="input" id="role_title" name="role_title" required>
+  <label for="ctc_lpa">CTC (LPA)</label><input class="input" id="ctc_lpa" name="ctc_lpa" type="number" step="0.01" min="0.01" required>
+  <label for="drive_date">Drive date</label><input class="input" id="drive_date" name="drive_date" type="date" required>
+  <label for="deadline">Application deadline</label><input class="input" id="deadline" name="deadline" type="date" required>
+  <label for="min_cgpa">Minimum CGPA</label><input class="input" id="min_cgpa" name="min_cgpa" type="number" step="0.01" min="0" max="10" required>
+  <label for="max_backlogs">Maximum active backlogs</label><input class="input" id="max_backlogs" name="max_backlogs" type="number" min="0" value="0" required>
+  <label for="description">Description</label><textarea class="input" id="description" name="description" rows="3"></textarea>
+  <p><button class="btn btn-primary" type="submit">Add drive</button></p>
+</form>
+{% endblock %}

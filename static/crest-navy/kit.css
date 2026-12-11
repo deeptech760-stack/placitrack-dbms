@@ -1,0 +1,90 @@
+/* Crest Navy (institutional): generated from design-kit/systems/crest-navy/tokens.json. Do not edit; change knobs in theme.css instead. */
+/* fonts: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"> */
+/* 1. knobs: the settings you change */
+:root {
+
+}
+/* 3. semantic tokens: derived from the knobs; components use these */
+:root {
+  --crest-navy: #282b49;
+  --crest-ring: #706dac;
+  --white: #ffffff;
+  --background: oklch(0.985 0.004 285);
+  --foreground: oklch(0.24 0.045 278);
+  --surface: oklch(0.965 0.007 285);
+  --card: oklch(0.997 0.002 285);
+  --primary: oklch(0.301 0.054 278);
+  --primary-foreground: oklch(0.985 0.004 285);
+  --ink: oklch(0.301 0.054 278);
+  --ink-foreground: oklch(0.985 0.004 285);
+  --secondary: oklch(0.948 0.011 285);
+  --muted: oklch(0.955 0.008 285);
+  --muted-foreground: oklch(0.47 0.03 280);
+  --accent: oklch(0.95 0.014 285);
+  --border: oklch(0.905 0.012 285);
+  --input: oklch(0.865 0.016 285);
+  --ring: oklch(0.564 0.096 285);
+  --brand: oklch(0.5 0.115 285);
+  --brand-soft: oklch(0.948 0.026 285);
+  --brand-foreground: oklch(0.985 0.004 285);
+  --success: oklch(0.5 0.12 155);
+  --success-soft: oklch(0.95 0.04 155);
+  --warning: oklch(0.52 0.12 70);
+  --warning-soft: oklch(0.96 0.05 85);
+  --danger: oklch(0.52 0.18 25);
+  --danger-soft: oklch(0.955 0.03 22);
+  --destructive: oklch(0.53 0.19 25);
+  --film: oklch(0.13 0.02 280);
+  --film-ink: oklch(0.97 0.006 285);
+  --radius-control: 10px;
+  --radius-panel: 14px;
+  --radius-media: 20px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --font-heading: "Archivo", "Geist", ui-sans-serif, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+.dark {
+  --background: oklch(0.155 0.022 280);
+  --foreground: oklch(0.955 0.008 285);
+  --surface: oklch(0.175 0.024 280);
+  --card: oklch(0.195 0.026 280);
+  --primary: oklch(0.955 0.008 285);
+  --primary-foreground: oklch(0.2 0.04 278);
+  --ink: oklch(0.255 0.06 282);
+  --ink-foreground: oklch(0.965 0.008 285);
+  --muted: oklch(0.23 0.026 280);
+  --muted-foreground: oklch(0.73 0.025 285);
+  --border: oklch(0.95 0.02 285 / 11%);
+  --input: oklch(0.95 0.02 285 / 17%);
+  --ring: oklch(0.74 0.1 285);
+  --brand: oklch(0.74 0.1 285);
+}
+
+/* ---- crest-navy/00-foundation: Foundation (crest page base, light + dark) */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-heading); font-stretch: 115%; letter-spacing: -0.02em; font-weight: 650; margin: 0; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* ---- crest-navy/card-and-button: Card, primary/brand buttons, input (shadcn-style) */
+.card { background: var(--card); color: var(--foreground); border: 1px solid var(--border); border-radius: var(--radius-panel); padding: 20px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--radius-control); border: 0; font: inherit; font-weight: 500; cursor: pointer; transition: transform .15s var(--ease-snap), background .15s; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-brand { background: var(--brand); color: var(--brand-foreground); }
+.input { height: 40px; width: 100%; border-radius: var(--radius-control); border: 1px solid var(--input); background: transparent; color: inherit; padding: 0 12px; font: inherit; }
+.input:focus { outline: 2px solid var(--ring); outline-offset: 1px; }
+/* ---- crest-navy/ink-panel: Ink panel (navy feature card with watermark) */
+.ink-panel { background: var(--ink); color: var(--ink-foreground); border-radius: var(--radius-panel); padding: 20px 22px; position: relative; overflow: hidden; }
+.ink-panel .label { font-size: 12px; opacity: .7; text-transform: uppercase; letter-spacing: .08em; }
+.ink-panel .value { font-family: var(--font-heading); font-stretch: 115%; font-size: 28px; margin-top: 6px; }
+/* ---- crest-navy/status-chip: Status chip (soft tinted, fully round) */
+.status-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+.status-chip.success { background: var(--success-soft); color: var(--success); }
+.status-chip.warning { background: var(--warning-soft); color: var(--warning); }
+.status-chip.danger { background: var(--danger-soft); color: var(--danger); }
+.status-chip.info { background: var(--brand-soft); color: var(--brand); }

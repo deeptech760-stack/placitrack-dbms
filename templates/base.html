@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PlaciTrack{% endblock %} · PlaciTrack</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='crest-navy/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='crest-navy/theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='crest-navy/kit.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">PlaciTrack</a>
+  <nav aria-label="Main navigation">
+    {% if session.get('role') == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('admin_students') }}">Students</a>
+      <a href="{{ url_for('admin_teachers') }}">Teachers</a>
+      <a href="{{ url_for('admin_companies') }}">Companies</a>
+      <a href="{{ url_for('admin_drives') }}">Drives</a>
+      <a href="{{ url_for('admin_applications') }}">Applications</a>
+      <a href="{{ url_for('admin_reports') }}">Reports</a>
+    {% elif session.get('role') == 'teacher' %}
+      <a href="{{ url_for('teacher_dashboard') }}">My Mentees</a>
+    {% elif session.get('role') == 'student' %}
+      <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('student_drives') }}">Drives</a>
+      <a href="{{ url_for('student_applications') }}">My Applications</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+    {% if session.get('user_id') %}
+      <span class="who">{{ session.get('name') }} ({{ session.get('role') }})</span>
+      <form class="inline" method="post" action="{{ url_for('logout') }}">
+        <button class="btn btn-secondary" type="submit">Logout</button>
+      </form>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <p class="flash {{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  PlaciTrack — DBMS mini project, Dept. of CSE, BMSIT&amp;M. Demo data; no real placement record.
+</footer>
+</body>
+</html>

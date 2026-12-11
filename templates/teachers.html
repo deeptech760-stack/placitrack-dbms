@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Teachers{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Teachers</h1>
+</section>
+<div class="card table-panel">
+  <table>
+    <thead><tr><th>Teacher</th><th class="num">Mentees</th><th class="num">Placed</th><th class="num">Applications</th><th class="num">Average CGPA</th></tr></thead>
+    <tbody>
+    {% for t in teachers %}
+      <tr><td>{{ t.teacher_name }}</td><td class="num">{{ t.mentee_count }}</td><td class="num">{{ t.placed_count }}</td>
+          <td class="num">{{ t.total_applications }}</td><td class="num">{{ "%.2f"|format(t.average_cgpa) if t.average_cgpa is not none else "—" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<h2>Add teacher</h2>
+<form class="stack card" method="post" action="{{ url_for('admin_teachers') }}">
+  <label for="name">Full name</label><input class="input" id="name" name="name" required>
+  <label for="email">Email (login)</label><input class="input" id="email" name="email" type="email" required>
+  <label for="password">Password (leave blank for placetrack123)</label><input class="input" id="password" name="password" type="password">
+  <label for="employee_id">Employee ID</label><input class="input" id="employee_id" name="employee_id" required>
+  <label for="qualification">Qualification</label><input class="input" id="qualification" name="qualification">
+  <label for="expertise">Expertise</label><input class="input" id="expertise" name="expertise">
+  <label for="phone">Phone</label><input class="input" id="phone" name="phone">
+  <p><button class="btn btn-primary" type="submit">Add teacher</button></p>
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="ink-panel page-head">
+  <h1>Student Registration</h1>
+</section>
+<form class="stack card" method="post" action="{{ url_for('register') }}">
+  <label for="name">Full name</label>
+  <input class="input" id="name" name="name" required>
+  <label for="email">Email</label>
+  <input class="input" id="email" name="email" type="email" required>
+  <label for="password">Password</label>
+  <input class="input" id="password" name="password" type="password" required>
+  <label for="usn">USN</label>
+  <input class="input" id="usn" name="usn" required placeholder="1BY22CS000">
+  <label for="teacher_id">Faculty mentor (teacher)</label>
+  <select class="input" id="teacher_id" name="teacher_id">
+    <option value="">— None yet —</option>
+    {% for t in teachers %}<option value="{{ t.teacher_id }}">{{ t.name }}</option>{% endfor %}
+  </select>
+  <label for="cgpa">CGPA (0–10)</label>
+  <input class="input" id="cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" required>
+  <label for="backlogs">Active backlogs</label>
+  <input class="input" id="backlogs" name="backlogs" type="number" min="0" value="0" required>
+  <p><button class="btn btn-primary" type="submit">Register</button></p>
+</form>
+{% endblock %}
