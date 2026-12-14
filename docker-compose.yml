@@ -14,5 +14,16 @@ services:
       timeout: 5s
       retries: 20
 
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: placitrack-phpmyadmin
+    depends_on:
+      - mysql
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: "3306"
+    ports:
+      - "8080:80"
+
 volumes:
   placitrack_mysql_data:

@@ -86,7 +86,7 @@ APPLICATIONS = [
 
 
 def connect():
-    return pymysql.connect(
+    kwargs = dict(
         host=os.environ.get("DB_HOST", "127.0.0.1"),
         port=int(os.environ.get("DB_PORT", "3307")),
         user=os.environ.get("DB_USER", "root"),
@@ -95,6 +95,10 @@ def connect():
         cursorclass=DictCursor,
         autocommit=True,
     )
+    if os.environ.get("DB_SSL"):
+        import ssl
+        kwargs["ssl"] = ssl._create_unverified_context()
+    return pymysql.connect(**kwargs)
 
 
 def add_user(cur, name, email, role):

@@ -51,3 +51,41 @@ the user to crest-navy — no peach HUD) via the designer agent;
 design-kit_check_design must pass. Flask/Jinja stack unchanged.
 OVERRIDE: diagram-design HTML-first output -> PNG diagrams | reason: figures must
 embed in the VTU docx template; academic black-on-white style used instead.
+
+# Decision — Live link + database viewer (2026-12-14)
+
+Outcome: The public repo gets a real working link (login works) on a free
+host, and the SQL database can be viewed/run from the browser locally.
+
+Artifact / state / risk: existing repo `placitrack-dbms` (public) / deploy +
+public-facing change / reversible (Render service can be deleted; repo stays).
+
+In scope:
+- Public Flask app `E:\claude-lab\placitrack` (not the private Next.js tracker).
+- Full backend on Render free web service: real login, apply flow, triggers,
+  stored procedures, views. Demo logins stay live (user: "let them login").
+- Hosted MySQL reached via existing `DB_*` env vars (`database/init_remote.py`
+  creates schema + seed on the hosted DB; no shell needed on the host).
+- Local database viewer: phpMyAdmin service in `docker-compose.yml`
+  (http://localhost:8080) + SQL-tab cheat sheet in README.
+
+Out of scope: GitHub Pages static snapshot (user chose real backend);
+migrating MySQL->Postgres; paid plans; securing demo credentials for real users.
+
+Constraints: no paid APIs/tiers. Render free web service spins down after
+15 min idle (~1 min wake), 750 free hours/month (render.com/docs/free,
+fetched 2026-12-14). I cannot create the Render/Railway accounts — the user
+connects the blueprint and creates the free MySQL (one-time clicks).
+
+Core gates:
+- G1 understand: app.py/seed.py/schema.sql read; both env-driven already.
+- G2 evidence: render.com/pricing + /docs/free fetched 2026-12-14.
+- G3 decide: Render web (free) + external free MySQL -> see OVERRIDE.
+- G4 minimal: gunicorn + Procfile + render.yaml + init_remote.py + phpMyAdmin
+  service; skipped: static snapshot, Postgres port, auth hardening.
+- G7 verify: Docker MySQL + phpMyAdmin locally, init_remote against scratch
+  DB, pytest suite, gunicorn boot + curl login page.
+
+OVERRIDE: Render-hosted MySQL -> external free MySQL (Railway/TiDB) via DB_*
+env vars | reason: Render pricing page (fetched 2026-12-14) offers free web
+services + Postgres + Key Value only; no managed MySQL exists there.

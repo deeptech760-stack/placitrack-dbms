@@ -30,6 +30,12 @@ DB = dict(
     autocommit=True,
 )
 
+# Hosted free MySQL (Railway/TiDB on Render) requires TLS; local Docker does not.
+# Demo-grade unverified context: the demo database holds no real secrets.
+if os.environ.get("DB_SSL"):
+    import ssl as _ssl
+    DB["ssl"] = _ssl._create_unverified_context()
+
 APP_STATUSES = ["applied", "shortlisted", "selected", "offered", "rejected"]
 DRIVE_STATUSES = ["open", "closed", "completed"]
 
@@ -706,4 +712,6 @@ def student_applications(user):
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    # PORT is set by Render/Railway; local runs default to 5000 with reloader.
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")),
+            debug=os.environ.get("FLASK_DEBUG", "1") == "1")

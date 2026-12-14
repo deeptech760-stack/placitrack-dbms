@@ -27,6 +27,56 @@ Open http://127.0.0.1:5000 — the login page offers one-click demo accounts
 (password `placetrack123` for every demo account):
 `admin@placetrack.local`, `teacher1@placetrack.local`, `student1@placetrack.local`.
 
+## See the database (phpMyAdmin in the browser)
+
+```powershell
+docker compose up -d mysql phpmyadmin
+```
+
+Open http://localhost:8080 and log in as `root` / `placetrack_root`, then pick
+**placetrack_db** on the left. **Browse** shows any table; the **SQL** tab runs
+backend commands live — good ones to show:
+
+```sql
+SHOW TABLES;
+SELECT COUNT(*) FROM student;                                  -- 30
+CALL sp_get_students_by_teacher(1);                            -- stored procedure
+CALL sp_get_drive_applicants(1);                               -- stored procedure
+SELECT * FROM v_teacher_summary;                               -- view
+SELECT * FROM v_student_placement_status LIMIT 10;             -- view
+SELECT * FROM audit_log ORDER BY log_id DESC LIMIT 10;         -- written by triggers
+-- Trigger demo: CGPA 5.80 student applying to Google (min 8.50) is rejected
+INSERT INTO application (student_id, drive_id) VALUES (9, 1);  -- error 45000
+```
+
+phpMyAdmin is local-only on purpose — the root password above is public demo
+data, so never put this viewer on a public server.
+
+## Live demo on Render (free host, real login)
+
+Render has no managed MySQL, so the app runs on a free Render web service
+against a free external MySQL. One-time setup:
+
+1. **Free MySQL:** create a Railway project with a MySQL service (Free plan,
+   $5/month credits, no card) or a TiDB Cloud Serverless cluster. Use its
+   public endpoint (host, port, user, password) and make sure a database
+   named `placetrack_db` exists there.
+2. **Load schema + demo data into the hosted DB** (from this folder):
+
+   ```powershell
+   $env:DB_HOST = "<host>"; $env:DB_PORT = "<port>"
+   $env:DB_USER = "<user>"; $env:DB_PASSWORD = "<password>"
+   $env:DB_NAME = "placetrack_db"; $env:DB_SSL = "1"
+   E:/claude-lab/hackkit/.venv/Scripts/python.exe database/init_remote.py
+   ```
+
+3. **Deploy the app:** on render.com choose *New + → Blueprint*, select
+   `deeptech760-stack/placitrack-dbms`, fill the `DB_*` prompts with the same
+   values from step 1 (`SECRET_KEY` is generated for you), then *Apply*.
+   The live link is `https://placitrack-dbms.onrender.com` — log in with the
+   demo accounts above; everything (apply, triggers, procedures) works.
+   Free services sleep after 15 minutes idle and take ~1 minute to wake.
+
 ## Test
 
 ```powershell
