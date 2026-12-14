@@ -89,3 +89,13 @@ Core gates:
 OVERRIDE: Render-hosted MySQL -> external free MySQL (Railway/TiDB) via DB_*
 env vars | reason: Render pricing page (fetched 2026-12-14) offers free web
 services + Postgres + Key Value only; no managed MySQL exists there.
+
+# Update — presenting locally (2026-12-14, same day)
+
+Outcome for presenting: README rewritten with screenshots from the local run
+(`docs/images/`, Playwright capture of home, login and all three portals).
+At the user's request the live-page presenting was dropped: nothing is
+deployed (no Vercel, Render blueprint never connected), so the README now
+documents running on localhost port 5000 (`Presenting locally` section)
+instead of a hosted URL. Render files (`render.yaml`, `Procfile`,
+`database/init_remote.py`) stay in the repo, unused for now.
